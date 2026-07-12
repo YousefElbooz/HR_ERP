@@ -14,6 +14,9 @@ export function RequestTypes() {
   const [groupId, setGroupId] = useState('');
   const [slaHours, setSlaHours] = useState('24');
   const [balanceMode, setBalanceMode] = useState('none');
+  const [balance, setBalance] = useState('');
+  const [unitType, setUnitType] = useState('day');
+  const [resetsEvery, setResetsEvery] = useState('year');
   const [effectType, setEffectType] = useState('none');
   const [isActive, setIsActive] = useState(true);
   const [isReturnable, setIsReturnable] = useState(false);
@@ -57,6 +60,9 @@ export function RequestTypes() {
         group_id: groupId || null,
         sla_hours: parseInt(slaHours),
         balance_mode: balanceMode,
+        balance: balanceMode === 'fixed' ? parseFloat(balance) : null,
+        unit_type: balanceMode === 'fixed' ? unitType : null,
+        resets_every: balanceMode === 'fixed' ? resetsEvery : null,
         effect_type: effectType,
         is_active: isActive,
         is_returnable: isReturnable,
@@ -77,6 +83,9 @@ export function RequestTypes() {
       setGroupId('');
       setSlaHours('24');
       setBalanceMode('none');
+      setBalance('');
+      setUnitType('day');
+      setResetsEvery('year');
       setEffectType('none');
       setIsActive(true);
       setIsReturnable(false);
@@ -98,6 +107,9 @@ export function RequestTypes() {
     setGroupId(t.group_id || '');
     setSlaHours(t.sla_hours?.toString() || '24');
     setBalanceMode(t.balance_mode);
+    setBalance(t.balance?.toString() || '');
+    setUnitType(t.unit_type || 'day');
+    setResetsEvery(t.resets_every || 'year');
     setEffectType(t.effect_type);
     setIsActive(t.is_active);
     setIsReturnable(t.is_returnable);
@@ -172,6 +184,30 @@ export function RequestTypes() {
                   </select>
                 </div>
               </div>
+
+              {balanceMode === 'fixed' && (
+                <div className="grid grid-cols-3 gap-4 mt-4 p-4 bg-zinc-950/50 rounded-lg border border-zinc-800">
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400 uppercase block mb-2">Balance Amount</label>
+                    <input type="number" step="0.5" required value={balance} onChange={e => setBalance(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50" />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400 uppercase block mb-2">Unit Type</label>
+                    <select value={unitType} onChange={e => setUnitType(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50">
+                      <option value="day">Day</option>
+                      <option value="hour">Hour</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-zinc-400 uppercase block mb-2">Resets Every</label>
+                    <select value={resetsEvery} onChange={e => setResetsEvery(e.target.value)} className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50">
+                      <option value="month">Month</option>
+                      <option value="year">Year</option>
+                      <option value="never">Never (Lifetime)</option>
+                    </select>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="space-y-4">
